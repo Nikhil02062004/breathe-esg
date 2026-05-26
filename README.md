@@ -2,7 +2,6 @@
 
 A Django REST + React prototype that ingests enterprise emissions data from three real-world sources (SAP, utility meters, Concur travel), normalizes it, and surfaces a review dashboard for analyst sign-off before audit.
 
-**Live:** [https://your-app.railway.app](https://your-app.railway.app)  
 **Login:** `analyst` / `demo1234`
 
 ---
