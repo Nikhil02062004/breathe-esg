@@ -154,22 +154,4 @@ Response:
 
 ---
 
-## Interview Defense Notes
 
-**"Why file upload instead of live API for SAP?"**  
-Enterprise clients don't give you live SAP access during onboarding. The realistic flow is a sustainability manager exporting from ME2M or MIGO and sharing the file. OData/BAPI requires VPN, firewall exceptions, and Basis team involvement — weeks of procurement.
-
-**"Why prorate utility billing periods?"**  
-If a bill runs Feb 15–Mar 14 and you assign it all to February, you overstate Feb emissions by ~50% and understate March. Proration by days is the correct approach. We create two ActivityRow records from one source row, each tagged to the correct calendar period.
-
-**"How do you compute flight distances?"**  
-Haversine formula on IATA airport lat/lon coordinates. It's the standard great-circle distance formula. Accurate to ~0.5% for corporate routes, which is well within emission factor uncertainty.
-
-**"Why DEFRA 2023 factors?"**  
-DEFRA is the authoritative source for UK GHG reporting. The 2023 edition is current. We store the factor source on every row so auditors can verify exactly which version was used.
-
-**"Why raw_data JSON?"**  
-If our normalization has a bug, we can reprocess from the original without re-upload. The raw row is ground truth. It also makes auditor questions trivial — we can show exactly what the source contained.
-
-**"How do you prevent duplicate imports?"**  
-`source_row_id` is a unique key per (tenant, source_type). Database-level unique constraint. Re-uploading the same file returns `rows_skipped` count, not errors.
